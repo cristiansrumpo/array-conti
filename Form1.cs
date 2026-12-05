@@ -75,5 +75,55 @@ namespace array_conti
 
             lst_n6.Items.Add(media.ToString("F2"));
         }
+
+        private void btn_n4_Click(object sender, EventArgs e)
+        {
+            lst_n7.Items.Clear();
+
+            for (int i = 0; i < saldo.Length - 1; i++)
+            {
+                for (int j = i + 1; j < saldo.Length; j++)
+                {
+                    if (saldo[i] > saldo[j])
+                    {
+                        int tempSaldo = saldo[i];
+                        saldo[i] = saldo[j];
+                        saldo[j] = tempSaldo;
+
+
+                        string tempNome = nomi[i];
+                        nomi[i] = nomi[j];
+                        nomi[j] = tempNome;
+                    }
+                }
+            }
+
+
+            for (int i = 0; i < nomi.Length; i++)
+            {
+                lst_n7.Items.Add(nomi[i]);
+            }
+        }
+
+        private void btn_n5_Click(object sender, EventArgs e)
+        {
+            string codiceInserito = txt_n1.Text.Trim();
+            bool trovato = false;
+
+            for (int i = 0; i < numeroconti.Length; i++)
+            {
+                if (numeroconti[i] == codiceInserito)
+                {
+                    txt_n2.Text = "Nome: " + nomi[i] + " - Saldo: " + saldo[i] + " €";
+                    trovato = true;
+                    break;
+                }
+            }
+
+            if (!trovato)
+            {
+                txt_n2.Text = "Conto non trovato";
+            }
+        }
     }
 }
