@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace array_conti
 {
@@ -25,9 +26,6 @@ namespace array_conti
                 lst_n3.Items.Add(saldo[i]);
             }
         }
-
-        
-
         private void btn_n1_Click(object sender, EventArgs e)
         {
             lst_n4.Items.Clear();
@@ -123,6 +121,27 @@ namespace array_conti
             if (!trovato)
             {
                 txt_n2.Text = "Conto non trovato";
+            }
+        }
+
+        private void btn_n6_Click(object sender, EventArgs e)
+        {
+            string nomeCercato = txt_n3.Text.Trim();
+            bool trovato = false;
+
+            for (int i = 0; i < nomi.Length; i++)
+            {
+                if (nomi[i].Equals(nomeCercato, StringComparison.OrdinalIgnoreCase))
+                {
+                    txt_n4.Text = "Conto: " + numeroconti[i] + " - Saldo: " + saldo[i] + " €";
+                    trovato = true;
+                    break;
+                }
+            }
+
+            if (!trovato)
+            {
+                txt_n2.Text = "Cliente non trovato";
             }
         }
     }
