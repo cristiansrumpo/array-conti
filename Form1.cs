@@ -144,5 +144,47 @@ namespace array_conti
                 txt_n2.Text = "Cliente non trovato";
             }
         }
+
+        private void btn_n7_Click(object sender, EventArgs e)
+        {
+            int indice = lst_n1.SelectedIndex;
+
+            if (indice == -1)
+            {
+                MessageBox.Show("Seleziona prima un cliente dalla lista 'Nomi e Cognomi' da sostituire!");
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(txt_n5.Text) ||
+                string.IsNullOrWhiteSpace(txt_n6.Text) ||
+                !int.TryParse(txt_n7.Text, out int nuovoSaldo))
+            {
+                MessageBox.Show("Inserisci correttamente nome, numero e un saldo numerico valido.");
+                return;
+            }
+
+            nomi[indice] = txt_n5.Text;
+            numeroconti[indice] = txt_n6.Text;
+            saldo[indice] = nuovoSaldo;
+
+            AggiornaListBox();
+
+            txt_n5.Clear();
+            txt_n6.Clear();
+            txt_n7.Clear();
+        }
+        private void AggiornaListBox()
+        {
+            lst_n1.Items.Clear();
+            lst_n2.Items.Clear();
+            lst_n3.Items.Clear();
+
+            for (int i = 0; i < nomi.Length; i++)
+            {
+                lst_n1.Items.Add(nomi[i]);
+                lst_n2.Items.Add(numeroconti[i]);
+                lst_n3.Items.Add(saldo[i]);
+            }
+        }
     }
 }
